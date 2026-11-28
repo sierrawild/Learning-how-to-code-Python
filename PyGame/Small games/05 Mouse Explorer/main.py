@@ -56,6 +56,13 @@ while running:
         if event.type == pygame.KEYDOWN:
             if event.key == pygame.K_ESCAPE:
                 running = False
+            if event.key == pygame.K_p:
+                player_sprite = random.choice(character_sprites)
+                try:
+                    player.image = pygame.image.load(player_sprite).convert_alpha()
+                except pygame.error as e:
+                    print(f'File failed to load: {player_sprite}')
+                    print(f'Error: {e}')
                 
     ### Update ###
     player.update()          
