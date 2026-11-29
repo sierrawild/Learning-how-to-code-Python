@@ -39,6 +39,11 @@ class Player(pygame.sprite.Sprite):
     def update(self):
         self.pos = pygame.mouse.get_pos()
         self.rect.center = self.pos
+        
+    def change_sprite(self, sprite):
+        self.image = pygame.image.load(sprite).convert_alpha()
+        self.rect = self.image.get_rect()
+        self.rect.center = self.pos
 
         
 player_sprite = random.choice(character_sprites)
@@ -59,7 +64,7 @@ while running:
             if event.key == pygame.K_p:
                 player_sprite = random.choice(character_sprites)
                 try:
-                    player.image = pygame.image.load(player_sprite).convert_alpha()
+                    player.change_sprite(player_sprite)
                 except pygame.error as e:
                     print(f'File failed to load: {player_sprite}')
                     print(f'Error: {e}')
