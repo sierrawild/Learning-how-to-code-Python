@@ -16,8 +16,10 @@ x = 35
 pygame.init()
 window = pygame.display.set_mode((WIDTH,HEIGHT), pygame.FULLSCREEN)
 W, H = pygame.display.get_window_size()
+#surfaces
 screen = pygame.Surface((W, H))
 bg_surf = pygame.Surface((W, H)). convert()
+
 pygame.display.set_caption('Mouse chase')
 clock = pygame.time.Clock()
 dt = 0
