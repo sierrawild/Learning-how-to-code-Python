@@ -11,7 +11,7 @@ SHAKE_MAX = 25
 xoff, yoff = 0,0
 shake_timer = 0
 
-
+# General setup
 pygame.init()
 window = pygame.display.set_mode((WIDTH,HEIGHT), pygame.FULLSCREEN)
 W, H = pygame.display.get_window_size()
@@ -51,34 +51,50 @@ for col in range(W//sq_size + 1):
                     pygame.draw.circle(bg_surf,bg2,(col*sq_size, row*sq_size), sq_size*0.4)
                 else:
                     pygame.draw.rect(bg_surf, bg2,(col*sq_size, row*sq_size, sq_size*0.8, sq_size*0.8), 0, 20)
-                
+
+# Game state
+class GameState():
+    def __init__(self):
+        self.state = 'collect'
+        self.quit = False
+        
+    def collect(self):
+        # events
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                running = False
+                self.quit = True
+            if event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_ESCAPE:
+                    running = False
+                    self.quit = True
+                if event.key == pygame.K_p:
+                    player_sprite = random.choice(character_sprites)
+                    try:
+                        player.change_sprite(player_sprite)
+                    except pygame.error as e:
+                        print(f'File failed to load: {player_sprite}')
+                        print(f'Error: {e}')
+                    
+        ### Update ###
+        player.update()          
+        
+        ### Draw ###
+        screen.blit(bg_surf) # blit the background first  
+        
+        all_sprites.draw(screen)
+        
+        window.blit(screen, (xoff, yoff))
+        pygame.display.flip()
+
+game_state = GameState()
+             
 running = True
 while running:
-    # events
-    for event in pygame.event.get():
-        if event.type == pygame.QUIT:
-            running = False
-        if event.type == pygame.KEYDOWN:
-            if event.key == pygame.K_ESCAPE:
-                running = False
-            if event.key == pygame.K_p:
-                player_sprite = random.choice(character_sprites)
-                try:
-                    player.change_sprite(player_sprite)
-                except pygame.error as e:
-                    print(f'File failed to load: {player_sprite}')
-                    print(f'Error: {e}')
-                
-    ### Update ###
-    player.update()          
-    
-    ### Draw ###
-    screen.blit(bg_surf) # blit the background first  
-    
-    all_sprites.draw(screen)
-    
-    window.blit(screen, (xoff, yoff))
-    pygame.display.flip()
+    if game_state.quit:
+        running = False
+        
+    game_state.collect()
 
     dt = clock.tick(60) / 1000
 
