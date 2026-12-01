@@ -1,6 +1,6 @@
 import pygame, random
 from path import character_sprites
-
+from Player import Player
 
 
 # constants
@@ -30,25 +30,8 @@ bg = '#B2FFFE'
 bg2 = '#B2FFCF'
 bg_comp = '#FFB2B3'
 
-# player
-class Player(pygame.sprite.Sprite):
-    def __init__(self, pos, sprite):
-        super().__init__()
-        self.image = pygame.image.load(sprite).convert_alpha()
-        self.rect = self.image.get_rect()
-        self.pos = pos
-        self.rect.center = self.pos
-        
-    def update(self):
-        self.pos = pygame.mouse.get_pos()
-        self.rect.center = self.pos
-        
-    def change_sprite(self, sprite):
-        self.image = pygame.image.load(sprite).convert_alpha()
-        self.rect = self.image.get_rect()
-        self.rect.center = self.pos
 
-        
+# player         
 player_sprite = random.choice(character_sprites)
 player = Player((W//2,H//2), player_sprite)
 
