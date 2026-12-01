@@ -11,7 +11,6 @@ SHAKE_MAX = 25
 xoff, yoff = 0,0
 shake_timer = 0
 
-x = 35
 
 pygame.init()
 window = pygame.display.set_mode((WIDTH,HEIGHT), pygame.FULLSCREEN)
@@ -39,12 +38,19 @@ all_sprites = pygame.sprite.Group()
 all_sprites.add(player)
 
 #background
+sq_size = 90
+bg_random_choice = random.randint(0,1)
+if bg_random_choice == 0:
+    sq_size = 50
 bg_surf.fill(bg)
-for col in range(W//x + 1):
-    for row in range(H//x + 1):
+for col in range(W//sq_size + 1):
+    for row in range(H//sq_size + 1):
         if col % 2 == 0 and row % 2 == 0 \
             or col % 2 != 0 and row % 2 != 0:
-                pygame.draw.circle(bg_surf,bg2,(col*x, row*x), x*0.6)
+                if bg_random_choice == 0:
+                    pygame.draw.circle(bg_surf,bg2,(col*sq_size, row*sq_size), sq_size*0.4)
+                else:
+                    pygame.draw.rect(bg_surf, bg2,(col*sq_size, row*sq_size, sq_size*0.8, sq_size*0.8), 0, 20)
                 
 running = True
 while running:
