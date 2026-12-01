@@ -17,6 +17,7 @@ pygame.init()
 window = pygame.display.set_mode((WIDTH,HEIGHT), pygame.FULLSCREEN)
 W, H = pygame.display.get_window_size()
 screen = pygame.Surface((W, H))
+bg_surf = pygame.Surface((W, H))
 pygame.display.set_caption('Mouse chase')
 clock = pygame.time.Clock()
 dt = 0
@@ -52,6 +53,14 @@ player = Player((W//2,H//2), player_sprite)
 all_sprites = pygame.sprite.Group()
 all_sprites.add(player)
 
+#background
+bg_surf.fill(bg)
+for col in range(W//x + 1):
+    for row in range(H//x + 1):
+        if col % 2 == 0 and row % 2 == 0 \
+            or col % 2 != 0 and row % 2 != 0:
+                pygame.draw.circle(bg_surf,bg2,(col*x, row*x), x*0.6)
+                
 running = True
 while running:
     # events
@@ -73,13 +82,7 @@ while running:
     player.update()          
     
     ### Draw ###
-    #background
-    screen.fill(bg)
-    for col in range(W//x + 1):
-        for row in range(H//x + 1):
-            if col % 2 == 0 and row % 2 == 0 \
-                or col % 2 != 0 and row % 2 != 0:
-                    pygame.draw.circle(screen,bg2,(col*x, row*x), x*0.6)
+    screen.blit(bg_surf, (xoff, yoff)) # 
     
     all_sprites.draw(screen)
     
