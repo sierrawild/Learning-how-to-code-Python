@@ -1,5 +1,7 @@
 import pygame, random
-import path
+# my modules
+import path, sound
+# my classes
 from Player import Player
 
 
@@ -63,6 +65,7 @@ for col in range(W//sq_size + 1):
                 else:
                     pygame.draw.rect(bg_surf, bg2,(col*sq_size, row*sq_size, sq_size*0.8, sq_size*0.8), 0, 20)
 
+sound.counting_sounds['1'].play()
 # Game state
 class GameState():
     def __init__(self):

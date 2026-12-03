@@ -2,6 +2,7 @@ from pathlib import Path
 
 files_dir = Path(__file__).parent/'assets'
 sprites_dir = files_dir/'sprites'
+sounds_dir = files_dir/'sounds'
 
 # character sprites
 sprites_round_dir = sprites_dir/'animals'/'Round'
