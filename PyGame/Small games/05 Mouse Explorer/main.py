@@ -1,5 +1,5 @@
 import pygame, random
-from path import character_sprites
+import path
 from Player import Player
 
 
@@ -29,13 +29,24 @@ bg = '#B2FFFE'
 bg2 = '#B2FFCF'
 bg_comp = '#FFB2B3'
 
+# food
+foods_sprites_list = random.choices(path.food_sprites, k=5)
+foods = []
+for f in foods_sprites_list:
+    foods.append(Player((random.randint(400,W-400),random.randint(400,H-400)),f))
 
 # player         
-player_sprite = random.choice(character_sprites)
+player_sprite = random.choice(path.character_sprites)
 player = Player((W//2,H//2), player_sprite)
 
+# all sprite group
 all_sprites = pygame.sprite.Group()
-all_sprites.add(player)
+for food in foods:
+    food.image = pygame.transform.scale_by(food.image, 0.2)
+    all_sprites.add(food)
+
+all_sprites.add(player) 
+
 
 #background
 sq_size = 90
@@ -67,7 +78,7 @@ class GameState():
                 if event.key == pygame.K_ESCAPE:
                     self.quit = True
                 if event.key == pygame.K_p:
-                    player_sprite = random.choice(character_sprites)
+                    player_sprite = random.choice(path.character_sprites)
                     try:
                         player.change_sprite(player_sprite)
                     except pygame.error as e:
