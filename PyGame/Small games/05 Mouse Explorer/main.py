@@ -94,7 +94,8 @@ class GameState():
         
         # collisions
         for fruit in pick_up_group:
-            if fruit.rect.colliderect(player.rect):
+            # if fruit.rect.colliderect(player.rect):
+            if fruit.rect.collidepoint(player.rect.center):
                 self.points += 1
                 if self.points < 11:
                     sound.counting_sounds[self.points].play()
