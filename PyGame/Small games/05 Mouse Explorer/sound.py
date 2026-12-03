@@ -6,7 +6,7 @@ pygame.mixer.init(frequency=44100, size=-16, channels=2, buffer=512)
 # counting sounds
 counting_sounds = {}
 for i in range(1,11):
-    counting_sounds[f'{i}'] = pygame.mixer.Sound(sounds_dir/f'{i}.ogg')
+    counting_sounds[i] = pygame.mixer.Sound(sounds_dir/f'{i}.ogg')
     
 catch = pygame.mixer.Sound(sounds_dir/'catch.ogg')
 congrats = pygame.mixer.Sound(sounds_dir/'congratulations.ogg')

@@ -43,10 +43,11 @@ player = Player((W//2,H//2), player_sprite)
 
 # all sprite group
 all_sprites = pygame.sprite.Group()
+pick_up_group = pygame.sprite.Group()
 for food in foods:
     food.image = pygame.transform.scale_by(food.image, 0.2)
+    pick_up_group.add(food)
     all_sprites.add(food)
-
 all_sprites.add(player) 
 
 
@@ -70,6 +71,7 @@ class GameState():
     def __init__(self):
         self.state = 'collect'
         self.quit = False
+        self.points = 0
         
     def collect(self):
         # events
@@ -90,6 +92,15 @@ class GameState():
         ### Update ###
         player.update()          
         
+        # collisions
+        for fruit in pick_up_group:
+            if fruit.rect.colliderect(player.rect):
+                self.points += 1
+                if self.points < 11:
+                    sound.counting_sounds[self.points].play()
+                pick_up_group.remove(fruit)
+                all_sprites.remove(fruit)
+        
         ### Draw ###
         screen.blit(bg_surf) # blit the background first  
         
@@ -97,9 +108,12 @@ class GameState():
         
         window.blit(screen, (xoff, yoff))
         pygame.display.flip()
+        
+    
 
 game_state = GameState()
-             
+
+# main loop            
 running = True
 while running:
     if game_state.quit:
