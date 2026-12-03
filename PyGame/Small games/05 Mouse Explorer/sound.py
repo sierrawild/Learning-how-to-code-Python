@@ -8,5 +8,9 @@ counting_sounds = {}
 for i in range(1,11):
     counting_sounds[f'{i}'] = pygame.mixer.Sound(sounds_dir/f'{i}.ogg')
     
-counting_sounds['1'].play()
-# print(counting_sounds)
+catch = pygame.mixer.Sound(sounds_dir/'catch.ogg')
+congrats = pygame.mixer.Sound(sounds_dir/'congratulations.ogg')
+pop1 = pygame.mixer.Sound(sounds_dir/'Pop1.wav')
+pop2 = pygame.mixer.Sound(sounds_dir/'Pop 2.wav')
+pop3 = pygame.mixer.Sound(sounds_dir/'Pop 3.wav')
+pops = [pop1, pop2, pop3]
