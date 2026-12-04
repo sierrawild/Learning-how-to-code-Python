@@ -1,6 +1,6 @@
 from govuk_bank_holidays.bank_holidays import BankHolidays
 
-CHOSE_YEAR = 2026
+CHOSE_YEAR = 2027
 
 bank_holidays = BankHolidays()
 bank_holidays = BankHolidays(locale='en')
