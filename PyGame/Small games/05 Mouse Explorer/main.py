@@ -31,24 +31,27 @@ bg = '#B2FFFE'
 bg2 = '#B2FFCF'
 bg_comp = '#FFB2B3'
 
-# food
-foods_sprites_list = random.choices(path.food_sprites, k=5)
-foods = []
-for f in foods_sprites_list:
-    foods.append(Player((random.randint(400,W-400),random.randint(400,H-400)),f))
 
 # player         
 player_sprite = random.choice(path.character_sprites)
 player = Player((W//2,H//2), player_sprite)
+player_group = pygame.sprite.Group()
+player_group.add(player)
 
-# all sprite group
-all_sprites = pygame.sprite.Group()
-pick_up_group = pygame.sprite.Group()
-for food in foods:
-    food.image = pygame.transform.scale_by(food.image, 0.2)
-    pick_up_group.add(food)
-    all_sprites.add(food)
-all_sprites.add(player) 
+# food
+def spawn_food(W, H):
+    foods_sprites_list = random.choices(path.food_sprites, k=5)
+    foods = []
+    for f in foods_sprites_list:
+        foods.append(Player((random.randint(400,W-400),random.randint(400,H-400)),f))
+    pick_up_group = pygame.sprite.Group()
+    for food in foods:
+        food.image = pygame.transform.scale_by(food.image, 0.2)
+        food.rect = food.image.get_rect(center=food.rect.center)
+        pick_up_group.add(food)
+    return pick_up_group
+
+pick_up_group = spawn_food(W, H)
 
 
 #background
@@ -93,19 +96,23 @@ class GameState():
         player.update()          
         
         # collisions
+        
         for fruit in pick_up_group:
             # if fruit.rect.colliderect(player.rect):
             if fruit.rect.collidepoint(player.rect.center):
                 self.points += 1
                 if self.points < 11:
                     sound.counting_sounds[self.points].play()
+
+                random.choice(sound.pops).play()
                 pick_up_group.remove(fruit)
-                all_sprites.remove(fruit)
+        
         
         ### Draw ###
         screen.blit(bg_surf) # blit the background first  
         
-        all_sprites.draw(screen)
+        pick_up_group.draw(screen)
+        player_group.draw(screen)
         
         window.blit(screen, (xoff, yoff))
         pygame.display.flip()
@@ -119,10 +126,13 @@ running = True
 while running:
     if game_state.quit:
         running = False
-        
+    
+    if len(pick_up_group) == 0:
+                pick_up_group = spawn_food(W, H)  
     game_state.collect()
 
     dt = clock.tick(60) / 1000
 
+print(game_state.points)
 pygame.quit()
                 
