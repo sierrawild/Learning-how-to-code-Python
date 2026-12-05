@@ -11,6 +11,7 @@ dt = 0
 
 running = True
 while running:
+    dt = clock.tick(60) / 1000 # limits FPS to 60
     # pygame.QUIT event means the user clicked X to close your window
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
@@ -30,6 +31,5 @@ while running:
     pygame.draw.circle(screen, "red", (640, 360), 50)
 
     pygame.display.flip()     # put your work on screen
-    dt = clock.tick(60) / 1000 # limits FPS to 60
     
 pygame.quit()
