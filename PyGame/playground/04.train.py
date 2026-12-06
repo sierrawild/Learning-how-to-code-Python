@@ -21,11 +21,12 @@ class car(pygame.sprite.Sprite):
         # self.pos_y = pos_y
 
 # surface        
-surf1 = pygame.Surface((300,200))
+surf1 = pygame.Surface((300,200), pygame.SRCALPHA)
 surf1_w, surf1_h = surf1.get_size()
 
 # drawing on surface
 pygame.draw.aacircle(surf1, 'red', (20,20), 50)
+pygame.draw.aacircle(surf1, 'tomato', (120,50), 40)
 
 # vars
 dt = 0
