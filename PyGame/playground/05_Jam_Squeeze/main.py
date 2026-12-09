@@ -1,5 +1,5 @@
 import pygame
-
+from pathlib import Path
 # Constants
 WIDTH, HEIGHT = 1920, 1080
 WIDTH, HEIGHT = WIDTH/2 , HEIGHT/2 # development only (to see the terminal)
@@ -10,6 +10,9 @@ pygame.init()
 window = pygame.display.set_mode((WIDTH, HEIGHT))
 pygame.display.set_caption('Jam Squeeze')
 clock = pygame.time.Clock()
+
+# paths
+path = Path(__file__).parent
 
 # variables
 dt = 0
