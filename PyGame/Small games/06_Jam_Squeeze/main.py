@@ -1,4 +1,4 @@
-import pygame, math
+import pygame, math, random
 from pathlib import Path
 # Constants
 WIDTH, HEIGHT = 1920, 1080
@@ -27,7 +27,16 @@ class Fruit(pygame.sprite.Sprite):
         self.image = pygame.image.load(img).convert_alpha()
         self.image = pygame.transform.scale_by(self.image, scale)
         self.rect = self.image.get_rect(center=pos)
-        
+
+# functions
+def spawn_fruits(size: int, scale, fruit_sprites: list, *group):
+    fruits = []
+    for _ in range(size):
+        fruits.append(Fruit(random.choice(fruit_sprites), 
+                            (random.randint(50,int(WIDTH*0.8)),
+                             random.randint(50,int(HEIGHT*0.6))), 
+                            scale, *group))
+     
 # paths
 path = Path(__file__).parent/'assets'
 food_dir = path / 'food'
@@ -41,7 +50,7 @@ dt = 0
 pause = False
 
 fruits = pygame.sprite.Group()
-fruit = Fruit(food_sprites[0], (500,400), 0.2, fruits)
+spawn_fruits(5,0.1, food_sprites, fruits)
 
 # main loop
 running = True
