@@ -15,13 +15,13 @@ clock = pygame.time.Clock()
 bg_surf = pygame.Surface((WIDTH, HEIGHT))
 bg_surf.fill("#EFFFF8")
 bg_size = 50
-for i in range(math.ceil(WIDTH/bg_size)):
-    for j in range(math.ceil(HEIGHT/bg_size)):
-        if j % 2 == 0:
-            pygame.draw.aacircle(bg_surf, "#FF7878", (i*bg_size+bg_size/3,j*bg_size+bg_size/3), bg_size/3)
+for row in range(math.ceil(WIDTH/bg_size)):
+    for col in range(math.ceil(HEIGHT/bg_size)):
+        # turo rudi patern
+        if col % 2 == 0:
+            pygame.draw.aacircle(bg_surf, "#FF7878", (row*bg_size+bg_size/3,col*bg_size+bg_size/3), bg_size/3)
         else:
-            # figue out turo rudi patern
-            pygame.draw.aacircle(bg_surf, "#FF7878", (i*bg_size+bg_size/3,j*bg_size+bg_size/3), bg_size/3)
+            pygame.draw.aacircle(bg_surf, "#FF7878", ((row*bg_size-bg_size/2)+bg_size/3,col*bg_size+bg_size/3), bg_size/3)
 
 
 # classes
