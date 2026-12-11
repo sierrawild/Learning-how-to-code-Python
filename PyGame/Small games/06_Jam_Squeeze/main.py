@@ -53,6 +53,12 @@ class Player(pygame.sprite.Sprite):
     def update(self):
         self.pos = pygame.mouse.get_pos()
         self.rect.center = self.pos
+        
+    def close_hand(self):
+        self.image = self.image_closed
+        
+    def open_hand(self):
+        self.image = self.image_open
 
 # functions
 def spawn_fruits(size: int, scale, fruit_sprites: list, *group):
@@ -83,6 +89,12 @@ while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
+        if event.type == pygame.MOUSEBUTTONDOWN:
+            if event.button == 1:
+                player1.close_hand()
+        if event.type == pygame.MOUSEBUTTONUP:
+            if event.button == 1:
+                player1.open_hand()
         if event.type == pygame.KEYDOWN:
             if event.key == pygame.K_ESCAPE:
                 pause = not pause
