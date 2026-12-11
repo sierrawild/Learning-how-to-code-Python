@@ -10,6 +10,7 @@ pygame.init()
 window = pygame.display.set_mode((WIDTH, HEIGHT))
 pygame.display.set_caption('Jam Squeeze')
 clock = pygame.time.Clock()
+pygame.mouse.set_visible(False)
 
 # background
 bg_surf = pygame.Surface((WIDTH, HEIGHT))
@@ -23,6 +24,13 @@ for row in range(math.ceil(WIDTH/bg_size)):
         else:
             pygame.draw.aacircle(bg_surf, "#FF7878", ((row*bg_size-bg_size/2)+bg_size/3,col*bg_size+bg_size/3), bg_size/3)
 
+# paths
+path = Path(__file__).parent/'assets'
+food_dir = path / 'food'
+food_sprites = []
+for file in food_dir.iterdir():
+    if file.suffix.lower() == '.png':
+        food_sprites.append(file)
 
 # classes
 class Fruit(pygame.sprite.Sprite):
@@ -31,6 +39,20 @@ class Fruit(pygame.sprite.Sprite):
         self.image = pygame.image.load(img).convert_alpha()
         self.image = pygame.transform.scale_by(self.image, scale)
         self.rect = self.image.get_rect(center=pos)
+        
+class Player(pygame.sprite.Sprite):
+    def __init__(self, *groups):
+        super().__init__(*groups)
+        
+        self.image_open = pygame.image.load(path/'hand_open.png').convert_alpha()
+        self.image_closed = pygame.image.load(path/'hand_closed.png').convert_alpha()
+        self.image = self.image_open
+        self.rect = self.image.get_rect()
+        self.pos = self.rect
+    
+    def update(self):
+        self.pos = pygame.mouse.get_pos()
+        self.rect.center = self.pos
 
 # functions
 def spawn_fruits(size: int, scale, fruit_sprites: list, *group):
@@ -41,20 +63,17 @@ def spawn_fruits(size: int, scale, fruit_sprites: list, *group):
                              random.randint(50,int(HEIGHT*0.6))), 
                             scale, *group))
      
-# paths
-path = Path(__file__).parent/'assets'
-food_dir = path / 'food'
-food_sprites = []
-for file in food_dir.iterdir():
-    if file.suffix.lower() == '.png':
-        food_sprites.append(file)
 
 # variables
 dt = 0
 pause = False
 
+# groups
 fruits = pygame.sprite.Group()
+player = pygame.sprite.Group()
 spawn_fruits(5,0.1, food_sprites, fruits)
+player1 = Player(player)
+
 
 # main loop
 running = True
@@ -74,12 +93,13 @@ while running:
 
                 
     # update
-    
+    player.update()
     
     # draw
     window.blit(bg_surf,(0,0))
-
+    
     fruits.draw(window)
+    player.draw(window)
     
     pygame.display.flip()
 pygame.quit()
