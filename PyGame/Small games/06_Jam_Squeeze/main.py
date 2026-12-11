@@ -17,7 +17,11 @@ bg_surf.fill("#EFFFF8")
 bg_size = 50
 for i in range(math.ceil(WIDTH/bg_size)):
     for j in range(math.ceil(HEIGHT/bg_size)):
-        pygame.draw.aacircle(bg_surf, "#FF7878", (i*bg_size+bg_size/3,j*bg_size+bg_size/3), bg_size/3)
+        if j % 2 == 0:
+            pygame.draw.aacircle(bg_surf, "#FF7878", (i*bg_size+bg_size/3,j*bg_size+bg_size/3), bg_size/3)
+        else:
+            # figue out turo rudi patern
+            pygame.draw.aacircle(bg_surf, "#FF7878", (i*bg_size+bg_size/3,j*bg_size+bg_size/3), bg_size/3)
 
 
 # classes
@@ -66,6 +70,8 @@ while running:
                 print(pause)
             if event.key == pygame.K_r:
                 print('Reset')
+                spawn_fruits(5,0.1, food_sprites, fruits)
+
                 
     # update
     
