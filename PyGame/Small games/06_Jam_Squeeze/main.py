@@ -39,7 +39,70 @@ class Fruit(pygame.sprite.Sprite):
         self.image = pygame.image.load(img).convert_alpha()
         self.image = pygame.transform.scale_by(self.image, scale)
         self.rect = self.image.get_rect(center=pos)
+
+
+class Timer:
+    """
+    A reusable timer for Pygame projects.
+
+    Measures elapsed time in configurable intervals (milliseconds).
+    The default interval is 1000ms (one second).
+
+    start() begins measuring time from the moment it is called.
+    update() updates the timer and returns the number of complete intervals (seconds) that have passed
+    since the timer started.
+    tick() returns True when the number of elapsed intervals changes,
+    and False otherwise. For example, fires every second.
+
+    Useful for triggering events after a certain amount of time.
+    Something happens every second tick() or after 3s (return from update())
+    """
+    def __init__(self, interval=1000):
+        if interval <= 0:
+            raise ValueError("Interval must be greater than zero")
         
+        self.start_time = 0
+        self.current_time = 0
+        self.running = False
+        self.last_interval = 0
+        self.elapsed = 0
+        self.interval = interval
+        
+    # start timer
+    def start(self):
+        if self.running == False:
+            self.running = True
+            self.start_time = pygame.time.get_ticks()
+        
+    # zero timer
+    def stop(self):
+        self.running = False
+        self.start_time = 0
+        self.current_time = 0
+        self.last_interval = 0
+        self.elapsed = 0
+    
+
+    # update timer
+    def update(self):
+        if self.running:
+            self.current_time = pygame.time.get_ticks()
+            
+            time_passed = self.current_time - self.start_time
+            self.elapsed = time_passed // self.interval
+            return self.elapsed
+        else:
+            return None
+    
+    # return true each interval (for example: each second)
+    def tick(self):
+        if self.elapsed != self.last_interval:
+            self.last_interval = self.elapsed
+            return True
+        else:
+            return False
+
+
 class Player(pygame.sprite.Sprite):
     def __init__(self, *groups):
         super().__init__(*groups)
@@ -49,26 +112,55 @@ class Player(pygame.sprite.Sprite):
         self.image = self.image_open
         self.rect = self.image.get_rect()
         self.pos = self.rect
+        self.timer = Timer(3_000)
+        self.squezzing_jam = False
     
     def update(self):
         self.pos = pygame.mouse.get_pos()
         self.rect.center = self.pos
         
+        self.timer.update()
+        if self.timer.tick():
+            self.stop_squezze()
+        
     def close_hand(self):
         self.image = self.image_closed
+        if pygame.sprite.groupcollide(player, fruits, False, True):
+            self.squezze_jam()
         
     def open_hand(self):
         self.image = self.image_open
+        self.stop_squezze()
+        
+    def squezze_jam(self):
+        
+        self.squezzing_jam = True
+        self.timer.start()
+        
+    def stop_squezze(self):
+        self.squezzing_jam = False
+        self.timer.stop()
 
 # functions
 def spawn_fruits(size: int, scale, fruit_sprites: list, *group):
     fruits = []
+    collision_group = pygame.sprite.Group()
+    
     for _ in range(size):
-        fruits.append(Fruit(random.choice(fruit_sprites), 
-                            (random.randint(50,int(WIDTH*0.8)),
-                             random.randint(50,int(HEIGHT*0.6))), 
-                            scale, *group))
-     
+        fruit = Fruit(random.choice(fruit_sprites), (0,0), scale)
+        
+        for collision_check in range(50):
+            x = random.randint(fruit.rect.width//2,int(WIDTH - fruit.rect.width//2))
+            y = random.randint(fruit.rect.height//2,int(HEIGHT*0.6))
+            
+            fruit.rect.center = (x,y)               
+
+            if not pygame.sprite.spritecollide(fruit, collision_group, False):
+                fruit.add(*group)
+                fruit.add(collision_group)
+                fruits.append(fruit)
+                break
+    return fruits
 
 # variables
 dt = 0
@@ -77,7 +169,6 @@ pause = False
 # groups
 fruits = pygame.sprite.Group()
 player = pygame.sprite.Group()
-spawn_fruits(5,0.1, food_sprites, fruits)
 player1 = Player(player)
 
 
@@ -106,7 +197,8 @@ while running:
                 
     # update
     player.update()
-    
+    if len(fruits) <= 0:
+        spawn_fruits(5,0.1, food_sprites, fruits)
     # draw
     window.blit(bg_surf,(0,0))
     

@@ -54,7 +54,7 @@ class Timer:
         else:
             return None
     
-    # return true each second
+    # return true each interval (for example: each second)
     def tick(self):
         if self.elapsed != self.last_interval:
             self.last_interval = self.elapsed
