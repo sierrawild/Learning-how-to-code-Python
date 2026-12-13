@@ -109,6 +109,11 @@ class Player(pygame.sprite.Sprite):
         
         self.image_open = pygame.image.load(path/'hand_open.png').convert_alpha()
         self.image_closed = pygame.image.load(path/'hand_closed.png').convert_alpha()
+        self.image_splat = pygame.image.load(path/'paint_splat.png').convert()
+        self.image_splat.set_colorkey('white')
+        self.image_hand_jam = pygame.Surface((64,64), pygame.SRCALPHA)
+        self.image_hand_jam.blit(self.image_splat, (0,0))
+        self.image_hand_jam.blit(self.image_closed, (0,0))
         self.image = self.image_open
         self.rect = self.image.get_rect()
         self.pos = self.rect
@@ -124,6 +129,7 @@ class Player(pygame.sprite.Sprite):
             self.stop_squezze()
         
     def close_hand(self):
+        
         self.image = self.image_closed
         if pygame.sprite.groupcollide(player, fruits, False, True):
             self.squezze_jam()
@@ -133,11 +139,12 @@ class Player(pygame.sprite.Sprite):
         self.stop_squezze()
         
     def squezze_jam(self):
-        
+        self.image = self.image_hand_jam
         self.squezzing_jam = True
         self.timer.start()
         
     def stop_squezze(self):
+        self.image = self.image_open
         self.squezzing_jam = False
         self.timer.stop()
 
