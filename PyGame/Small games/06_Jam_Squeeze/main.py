@@ -32,6 +32,9 @@ for file in food_dir.iterdir():
     if file.suffix.lower() == '.png':
         food_sprites.append(file)
 
+# font's
+font = pygame.font.Font(None, 100)
+
 # classes
 class Fruit(pygame.sprite.Sprite):
     def __init__(self, img, pos: tuple, scale: float, *groups):
@@ -153,15 +156,30 @@ class Player(pygame.sprite.Sprite):
         self.timer.stop()
 
 class Jar(pygame.sprite.Sprite):
-    def __init__(self, scale, pos, *groups):
+    def __init__(self, scale, pos, font, *groups):
         super().__init__(*groups)
-        self.image = pygame.image.load(path/'jar.png').convert_alpha()
+        self.image_jar = pygame.image.load(path/'jar.png').convert_alpha()
+        self.image = self.image_jar
         self.image = pygame.transform.scale_by(self.image, scale)
         self.rect = self.image.get_rect(center=pos)
+        self.score = 0
+        self.font = font
+        self.font_color = 'red'
+        self.score_surf = self.font.render(f'{self.score}', False, self.font_color)
+        x, y = self.image.get_rect().center
+        self.score_surf_rect = self.score_surf.get_rect(center=(x, y+20))
         
+        # jam drop area
         self.jam_drop = self.rect.copy()
         self.jam_drop.scale_by_ip(0.4, 0.4)
         self.jam_drop = self.jam_drop.move(0, - 80)
+    
+    def update(self):
+        self.image.fill((0,0,0,0))
+        self.image.blit(self.image_jar, (0,0))
+        self.score_surf = self.font.render(f'{self.score}', False, self.font_color)
+        self.image.blit(self.score_surf,self.score_surf_rect)
+        
 
         
 # functions
@@ -194,7 +212,7 @@ fruits = pygame.sprite.Group()
 player = pygame.sprite.Group()
 jars = pygame.sprite.Group()
 
-jar1 = Jar(1.0, (WIDTH//2, HEIGHT*0.9),jars)
+jar1 = Jar(1.0, (WIDTH//2, HEIGHT*0.9),font, jars)
 player1 = Player(player)
 
 # main loop
@@ -219,12 +237,15 @@ while running:
                 player1.points = 0
                 fruits.empty()
                 spawn_fruits(5,0.1, food_sprites, fruits)
+                for jar in jars:
+                    jar.score = 0
 
                 
     # update
     player.update()
     if len(fruits) <= 0:
         spawn_fruits(5,0.1, food_sprites, fruits)
+    jars.update()
     # draw
     window.blit(bg_surf,(0,0))
     
