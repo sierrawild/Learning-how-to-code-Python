@@ -40,7 +40,6 @@ class Fruit(pygame.sprite.Sprite):
         self.image = pygame.transform.scale_by(self.image, scale)
         self.rect = self.image.get_rect(center=pos)
 
-
 class Timer:
     """
     A reusable timer for Pygame projects.
@@ -102,24 +101,29 @@ class Timer:
         else:
             return False
 
-
 class Player(pygame.sprite.Sprite):
     def __init__(self, *groups):
         super().__init__(*groups)
-        
+        # images / sprites
         self.image_open = pygame.image.load(path/'hand_open.png').convert_alpha()
         self.image_closed = pygame.image.load(path/'hand_closed.png').convert_alpha()
+        self.image = self.image_open
+        
+        # jam hand
         self.image_splat = pygame.image.load(path/'paint_splat.png').convert()
         self.image_splat.set_colorkey('white')
         self.image_hand_jam = pygame.Surface((64,64), pygame.SRCALPHA)
         self.image_hand_jam.blit(self.image_splat, (0,0))
         self.image_hand_jam.blit(self.image_closed, (0,0))
-        self.image = self.image_open
+        self.image_splat.set_alpha(50)
+        self.image_hand_jam.blit(self.image_splat, (0,0))
+        
         self.rect = self.image.get_rect()
         self.pos = self.rect
         self.timer = Timer(3_000)
         self.squezzing_jam = False
-    
+        self.points = 0
+        
     def update(self):
         self.pos = pygame.mouse.get_pos()
         self.rect.center = self.pos
@@ -148,6 +152,18 @@ class Player(pygame.sprite.Sprite):
         self.squezzing_jam = False
         self.timer.stop()
 
+class Jar(pygame.sprite.Sprite):
+    def __init__(self, scale, pos, *groups):
+        super().__init__(*groups)
+        self.image = pygame.image.load(path/'jar.png').convert_alpha()
+        self.image = pygame.transform.scale_by(self.image, scale)
+        self.rect = self.image.get_rect(center=pos)
+        
+        self.jam_drop = self.rect.copy()
+        self.jam_drop.scale_by_ip(0.4, 0.4)
+        self.jam_drop = self.jam_drop.move(0, - 80)
+
+        
 # functions
 def spawn_fruits(size: int, scale, fruit_sprites: list, *group):
     fruits = []
@@ -176,8 +192,10 @@ pause = False
 # groups
 fruits = pygame.sprite.Group()
 player = pygame.sprite.Group()
-player1 = Player(player)
+jars = pygame.sprite.Group()
 
+jar1 = Jar(1.0, (WIDTH//2, HEIGHT*0.9),jars)
+player1 = Player(player)
 
 # main loop
 running = True
@@ -198,7 +216,8 @@ while running:
                 pause = not pause
                 print(pause)
             if event.key == pygame.K_r:
-                print('Reset')
+                player1.points = 0
+                fruits.empty()
                 spawn_fruits(5,0.1, food_sprites, fruits)
 
                 
@@ -210,6 +229,8 @@ while running:
     window.blit(bg_surf,(0,0))
     
     fruits.draw(window)
+    jars.draw(window)
+    pygame.draw.rect(window,'red', jar1.jam_drop, 5)
     player.draw(window)
     
     pygame.display.flip()
