@@ -25,6 +25,10 @@ for row in range(math.ceil(WIDTH/bg_size)):
         else:
             pygame.draw.aacircle(bg_surf, "#FF7878", ((row*bg_size-bg_size/2)+bg_size/3,col*bg_size+bg_size/3), bg_size/3)
 
+# end menu
+score_screen = pygame.Surface((WIDTH,HEIGHT), pygame.SRCALPHA)
+score_screen.fill("#00FF8C40")
+
 # paths
 path = Path(__file__).parent/'assets'
 food_dir = path / 'food'
@@ -36,6 +40,7 @@ for file in food_dir.iterdir():
 # font's
 font = pygame.font.Font(None, 100)
 font_time = pygame.font.Font(None, 60)
+font_score = pygame.font.Font(None, 300)
 
 # classes
 class Fruit(pygame.sprite.Sprite):
@@ -265,38 +270,36 @@ while running:
 
                 
     ### update ###
-    player.update()
-    # fruit respaw
-    if len(fruits) <= 0:
-        spawn_fruits(5,0.1, food_sprites, fruits)
-    # scoring point's
-    for jar in jars:
-        if player1.squezzing_jam and jar.jam_drop.colliderect(player1.rect):
-            jar.score += 1
-            jar.alpha = 150
-            player1.stop_squezze()
-    # coloring points
-    points = []
-    for jar in jars:
-        points.append(jar.score)
-    smallest_value = min(points)
-    one_green = False
-    for jar in jars:
-        if jar.score == smallest_value and not one_green:
-            jar.font_color = 'green'
-            one_green =  True
-        else:
-            jar.font_color = 'red'
-    # timer
-    game_timer.update()
-    timer_surf = font_time.render(str(time_left), False, 'black')
-    if game_timer.tick():
-        time_left -= 1
-            
-            
-            
-    jars.update()
-    
+    if playing:
+        player.update()
+        # fruit respaw
+        if len(fruits) <= 0:
+            spawn_fruits(5,0.1, food_sprites, fruits)
+        # scoring point's
+        for jar in jars:
+            if player1.squezzing_jam and jar.jam_drop.colliderect(player1.rect):
+                jar.score += 1
+                jar.alpha = 150
+                player1.stop_squezze()
+        # coloring points
+        points = []
+        for jar in jars:
+            points.append(jar.score)
+        smallest_value = min(points)
+        one_green = False
+        for jar in jars:
+            if jar.score == smallest_value and not one_green:
+                jar.font_color = 'green'
+                one_green =  True
+            else:
+                jar.font_color = 'red'
+        # timer
+        game_timer.update()
+        timer_surf = font_time.render(str(time_left), False, 'black')
+        if game_timer.tick():
+            time_left -= 1
+                
+        jars.update()
     
     ### draw ###
     window.blit(bg_surf,(0,0))
@@ -307,6 +310,13 @@ while running:
     
     window.blit(timer_surf, (WIDTH*0.9, HEIGHT*0.05))
     player.draw(window)
+    
+    # screen score
+    if not playing:
+        final_score = font_score.render(str(smallest_value), False, "#FF7614")
+        final_score_rect = final_score.get_rect(center=(WIDTH//2, HEIGHT//2))
+        score_screen.blit(final_score,final_score_rect)       
+        window.blit(score_screen, (0,0))
     
     pygame.display.flip()
 pygame.quit()
