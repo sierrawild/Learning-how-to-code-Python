@@ -4,6 +4,7 @@ from pathlib import Path
 WIDTH, HEIGHT = 1920, 1080
 WIDTH, HEIGHT = WIDTH/2 , HEIGHT/2 # development only (to see the terminal)
 FPS = 60
+GAME_TIME = 30
 
 # general setup
 pygame.init()
@@ -211,10 +212,23 @@ def spawn_fruits(size: int, scale, fruit_sprites: list, *group):
                 break
     return fruits
 
+def restart_game(GAME_TIME, food_sprites, spawn_fruits, fruits, jars, game_timer):
+    fruits.empty()
+    spawn_fruits(5,0.1, food_sprites, fruits)
+    for jar in jars:
+        jar.score = 0
+    game_timer.stop()
+    time_left = GAME_TIME
+    game_timer.start()
+    return time_left
+    
 # variables
 dt = 0
 pause = False
-time_left = 30
+time_left = GAME_TIME
+running = True
+playing = True
+
 # groups
 fruits = pygame.sprite.Group()
 player = pygame.sprite.Group()
@@ -225,9 +239,11 @@ jar1 = Jar(1.0, (int(WIDTH*0.2), HEIGHT*0.9),font, jars)
 jar2 = Jar(1.0, (int(WIDTH*0.5), HEIGHT*0.9),font, jars)
 jar3 = Jar(1.0, (int(WIDTH*0.8), HEIGHT*0.9),font, jars)
 player1 = Player(player)
-game_timer = Timer(1_000)
+game_timer = Timer(1000)
+game_timer.start()
+
+
 # main loop
-running = True
 while running:
     dt = clock.tick(FPS) / 1000
     # even handler
@@ -245,11 +261,7 @@ while running:
                 pause = not pause
                 print(pause)
             if event.key == pygame.K_r:
-                player1.points = 0
-                fruits.empty()
-                spawn_fruits(5,0.1, food_sprites, fruits)
-                for jar in jars:
-                    jar.score = 0
+                time_left = restart_game(GAME_TIME, food_sprites, spawn_fruits, fruits, jars, game_timer)
 
                 
     ### update ###
@@ -276,7 +288,10 @@ while running:
         else:
             jar.font_color = 'red'
     # timer
+    game_timer.update()
     timer_surf = font_time.render(str(time_left), False, 'black')
+    if game_timer.tick():
+        time_left -= 1
             
             
             
