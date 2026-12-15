@@ -212,7 +212,9 @@ fruits = pygame.sprite.Group()
 player = pygame.sprite.Group()
 jars = pygame.sprite.Group()
 
-jar1 = Jar(1.0, (WIDTH//2, HEIGHT*0.9),font, jars)
+jar1 = Jar(1.0, (int(WIDTH*0.2), HEIGHT*0.9),font, jars)
+jar2 = Jar(1.0, (int(WIDTH*0.5), HEIGHT*0.9),font, jars)
+jar3 = Jar(1.0, (int(WIDTH*0.8), HEIGHT*0.9),font, jars)
 player1 = Player(player)
 
 # main loop
@@ -241,12 +243,34 @@ while running:
                     jar.score = 0
 
                 
-    # update
+    ### update ###
     player.update()
+    # fruit respaw
     if len(fruits) <= 0:
         spawn_fruits(5,0.1, food_sprites, fruits)
+    # scoring point's
+    for jar in jars:
+        if player1.squezzing_jam and jar.jam_drop.colliderect(player1.rect):
+            jar.score += 1
+            player1.stop_squezze()
+    # coloring points
+    points = []
+    for jar in jars:
+        points.append(jar.score)
+    smallest_value = min(points)
+    for jar in jars:
+        if jar.score != smallest_value:
+            jar.font_color = 'red'
+        elif jar.score == smallest_value:
+            jar.font_color = 'green'
+        
+            
+            
+            
     jars.update()
-    # draw
+    
+    
+    ### draw ###
     window.blit(bg_surf,(0,0))
     
     fruits.draw(window)
