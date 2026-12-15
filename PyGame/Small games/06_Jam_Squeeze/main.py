@@ -258,11 +258,13 @@ while running:
     for jar in jars:
         points.append(jar.score)
     smallest_value = min(points)
+    one_green = False
     for jar in jars:
-        if jar.score != smallest_value:
-            jar.font_color = 'red'
-        elif jar.score == smallest_value:
+        if jar.score == smallest_value and not one_green:
             jar.font_color = 'green'
+            one_green =  True
+        else:
+            jar.font_color = 'red'
         
             
             
