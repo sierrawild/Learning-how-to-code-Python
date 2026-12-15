@@ -4,7 +4,7 @@ from pathlib import Path
 WIDTH, HEIGHT = 1920, 1080
 WIDTH, HEIGHT = WIDTH/2 , HEIGHT/2 # development only (to see the terminal)
 FPS = 60
-GAME_TIME = 30
+GAME_TIME = 5
 
 # general setup
 pygame.init()
@@ -225,7 +225,10 @@ def restart_game(GAME_TIME, food_sprites, spawn_fruits, fruits, jars, game_timer
     game_timer.stop()
     time_left = GAME_TIME
     game_timer.start()
-    return time_left
+    playing = True
+    score_screen.fill((0,0,0,0))
+    score_screen.fill("#00FF8C40")
+    return time_left, playing
     
 # variables
 dt = 0
@@ -266,9 +269,8 @@ while running:
                 pause = not pause
                 print(pause)
             if event.key == pygame.K_r:
-                time_left = restart_game(GAME_TIME, food_sprites, spawn_fruits, fruits, jars, game_timer)
+                time_left, playing = restart_game(GAME_TIME, food_sprites, spawn_fruits, fruits, jars, game_timer)
 
-                
     ### update ###
     if playing:
         player.update()
@@ -300,6 +302,8 @@ while running:
             time_left -= 1
                 
         jars.update()
+        if time_left <= 0:
+            playing = False
     
     ### draw ###
     window.blit(bg_surf,(0,0))
