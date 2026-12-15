@@ -4,7 +4,7 @@ from pathlib import Path
 WIDTH, HEIGHT = 1920, 1080
 WIDTH, HEIGHT = WIDTH/2 , HEIGHT/2 # development only (to see the terminal)
 FPS = 60
-GAME_TIME = 30
+GAME_TIME = 20
 
 # general setup
 pygame.init()
