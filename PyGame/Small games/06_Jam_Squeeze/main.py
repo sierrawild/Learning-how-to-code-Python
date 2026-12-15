@@ -34,6 +34,7 @@ for file in food_dir.iterdir():
 
 # font's
 font = pygame.font.Font(None, 100)
+font_time = pygame.font.Font(None, 60)
 
 # classes
 class Fruit(pygame.sprite.Sprite):
@@ -123,9 +124,8 @@ class Player(pygame.sprite.Sprite):
         
         self.rect = self.image.get_rect()
         self.pos = self.rect
-        self.timer = Timer(3_000)
+        self.timer = Timer(1_500)
         self.squezzing_jam = False
-        self.points = 0
         
     def update(self):
         self.pos = pygame.mouse.get_pos()
@@ -173,14 +173,22 @@ class Jar(pygame.sprite.Sprite):
         self.jam_drop = self.rect.copy()
         self.jam_drop.scale_by_ip(0.4, 0.4)
         self.jam_drop = self.jam_drop.move(0, - 80)
-    
+        self.alpha = 0
+        self.jam_drop_color = (0,250,0,self.alpha)
+        self.jam_drop_surf = pygame.Surface((self.jam_drop.size), pygame.SRCALPHA)
+
+    def jam_drop_draw(self):
+        self.jam_drop_surf.fill(self.jam_drop_color)
+        window.blit(self.jam_drop_surf, (self.jam_drop))
+        if self.alpha > 0:
+            self.alpha -= 5
+        self.jam_drop_color = (0,250,0,self.alpha)
+        
     def update(self):
         self.image.fill((0,0,0,0))
         self.image.blit(self.image_jar, (0,0))
         self.score_surf = self.font.render(f'{self.score}', False, self.font_color)
         self.image.blit(self.score_surf,self.score_surf_rect)
-        
-
         
 # functions
 def spawn_fruits(size: int, scale, fruit_sprites: list, *group):
@@ -206,17 +214,18 @@ def spawn_fruits(size: int, scale, fruit_sprites: list, *group):
 # variables
 dt = 0
 pause = False
-
+time_left = 30
 # groups
 fruits = pygame.sprite.Group()
 player = pygame.sprite.Group()
 jars = pygame.sprite.Group()
 
+# objects
 jar1 = Jar(1.0, (int(WIDTH*0.2), HEIGHT*0.9),font, jars)
 jar2 = Jar(1.0, (int(WIDTH*0.5), HEIGHT*0.9),font, jars)
 jar3 = Jar(1.0, (int(WIDTH*0.8), HEIGHT*0.9),font, jars)
 player1 = Player(player)
-
+game_timer = Timer(1_000)
 # main loop
 running = True
 while running:
@@ -252,6 +261,7 @@ while running:
     for jar in jars:
         if player1.squezzing_jam and jar.jam_drop.colliderect(player1.rect):
             jar.score += 1
+            jar.alpha = 150
             player1.stop_squezze()
     # coloring points
     points = []
@@ -265,7 +275,8 @@ while running:
             one_green =  True
         else:
             jar.font_color = 'red'
-        
+    # timer
+    timer_surf = font_time.render(str(time_left), False, 'black')
             
             
             
@@ -274,10 +285,12 @@ while running:
     
     ### draw ###
     window.blit(bg_surf,(0,0))
-    
     fruits.draw(window)
     jars.draw(window)
-    pygame.draw.rect(window,'red', jar1.jam_drop, 5)
+    for jar in jars:
+        jar.jam_drop_draw()
+    
+    window.blit(timer_surf, (WIDTH*0.9, HEIGHT*0.05))
     player.draw(window)
     
     pygame.display.flip()
