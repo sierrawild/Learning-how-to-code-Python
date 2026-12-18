@@ -17,17 +17,28 @@ class ParticlePrinciple:
         self.particles = []
         
     def emit(self):
-        pass    
+        if self.particles:
+            self.delete_particles()
+            for particle in self.particles:
+                particle[0][1] += particle[2]
+                particle[1] -= 0.2
+                pygame.draw.circle(screen, pygame.Color('White'), particle[0], int(particle[1]))   
     
     def add_particles(self):
-        pass    
+        pos_x = WIDTH//2
+        pos_y = HEIGHT//2
+        raduius = 10
+        direction = -5
+        particle_circle = [[pos_x,pos_y], raduius, direction]
+        self.particles.append(particle_circle)
 
     def delete_particles(self):
-        pass    
+        particle_copy = [particle for particle in self.particles if particle[1] > 0]
+        self.particles = particle_copy    
     
    
 PARTICLE_EVENT = pygame.USEREVENT + 1
-pygame.time.set_timer(PARTICLE_EVENT, 40)
+pygame.time.set_timer(PARTICLE_EVENT, 140)
 partilce1 = ParticlePrinciple()
  
 running = True
@@ -48,11 +59,11 @@ while running:
     ### UPDATE ###
     
     
-    
     ### DRAW ###
     screen.fill("#AEF1AA") # fill the screen with a color to wipe away anything from last frame
+    partilce1.emit()
 
-    pygame.draw.circle(screen, "red", (640, 360), 50)
+    # pygame.draw.circle(screen, "red", (640, 360), 50)
 
     pygame.display.flip()     # put your work on screen
     
