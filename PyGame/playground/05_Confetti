@@ -1,4 +1,7 @@
 import pygame
+from pathlib import Path
+
+# https://www.youtube.com/watch?v=yfcsB3SGsKY
 
 # CONSTANTS
 WIDTH, HEIGHT = 1280, 720
@@ -9,6 +12,24 @@ pygame.display.set_caption('Name of the game')
 clock = pygame.time.Clock()
 dt = 0
 
+class ParticlePrinciple:
+    def __init__(self):
+        self.particles = []
+        
+    def emit(self):
+        pass    
+    
+    def add_particles(self):
+        pass    
+
+    def delete_particles(self):
+        pass    
+    
+   
+PARTICLE_EVENT = pygame.USEREVENT + 1
+pygame.time.set_timer(PARTICLE_EVENT, 40)
+partilce1 = ParticlePrinciple()
+ 
 running = True
 while running:
     dt = clock.tick(60) / 1000 # limits FPS to 60
@@ -20,6 +41,9 @@ while running:
         if event.type == pygame.KEYDOWN:
             if event.key == pygame.K_ESCAPE:
                 running = False
+        # custom event
+        if event.type == PARTICLE_EVENT:
+            partilce1.add_particles()
 
     ### UPDATE ###
     
