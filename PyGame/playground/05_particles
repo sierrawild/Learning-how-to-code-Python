@@ -1,0 +1,85 @@
+import pygame, random
+from pathlib import Path
+
+
+# CONSTANTS
+WIDTH, HEIGHT = 1280, 720
+# pygame setup
+pygame.init()
+screen = pygame.display.set_mode((WIDTH, HEIGHT))
+pygame.display.set_caption('Name of the game')
+clock = pygame.time.Clock()
+dt = 0
+
+class ParticlePrinciple:
+    def __init__(self):
+        self.particles = []
+        
+    def update(self):
+        if self.particles:
+                    self.delete_particles()
+                    for particle in self.particles:
+                        particle['pos'][0] += particle['direction'][0]
+                        particle['pos'][1] += particle['direction'][1]
+                        particle['radius'] -= 0.2
+    
+    def draw(self):
+        for particle in self.particles:
+            pygame.draw.circle(screen, particle['color'], particle['pos'], int(particle['radius']))
+    
+    def emit(self):
+        if self.particles:
+            self.delete_particles()
+            for particle in self.particles:
+                particle['pos'][0] += particle['direction'][0]
+                particle['pos'][1] += particle['direction'][1]
+                particle['radius'] -= 0.2
+                pygame.draw.circle(screen, particle['color'], particle['pos'], int(particle['radius']))   
+    
+    def add_particles(self, color='white', radius: int=10, size: tuple[int,int]=(3,3)):
+        pos_x = pygame.mouse.get_pos()[0]
+        pos_y = pygame.mouse.get_pos()[1]
+        direction_x = random.randint(-size[0], size[0])
+        direction_y = random.randint(-size[1], size[1])
+        particle_circle = {'pos': [pos_x, pos_y], 'radius': radius, 'direction': [direction_x, direction_y], 'color': pygame.Color(color)}
+        self.particles.append(particle_circle)
+
+    def delete_particles(self):
+        particle_copy = [particle for particle in self.particles if particle['radius'] > 0]
+        self.particles = particle_copy    
+    
+   
+PARTICLE_EVENT = pygame.USEREVENT + 1
+pygame.time.set_timer(PARTICLE_EVENT, 10)
+particle1 = ParticlePrinciple()
+ 
+running = True
+while running:
+    dt = clock.tick(60) / 1000 # limits FPS to 60
+    # pygame.QUIT event means the user clicked X to close your window
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+        # Close the window by pressing ESCAPE
+        if event.type == pygame.KEYDOWN:
+            if event.key == pygame.K_ESCAPE:
+                running = False
+        # custom event
+        if event.type == PARTICLE_EVENT:
+            if pygame.mouse.get_pressed()[0]:
+                particle1.add_particles('red', 8, (2,4))
+                particle1.add_particles('green', 11, (4,2))
+                particle1.add_particles()
+        
+    ### UPDATE ###
+    
+    particle1.update()
+    ### DRAW ###
+    screen.fill("#404040") # fill the screen with a color to wipe away anything from last frame
+    # particle1.emit()
+    particle1.draw()
+    # pygame.draw.circle(screen, "red", (640, 360), 50)
+
+    pygame.display.flip()     # put your work on screen
+    
+pygame.quit()
