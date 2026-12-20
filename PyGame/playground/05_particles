@@ -11,7 +11,7 @@ pygame.display.set_caption('Name of the game')
 clock = pygame.time.Clock()
 dt = 0
 
-class ParticlePrinciple:
+class ParticleSystem:
     def __init__(self, surface: pygame.Surface):
         self.particles = []
         self.surface = surface
@@ -22,8 +22,8 @@ class ParticlePrinciple:
         self.timer += dt
         if self.particles:
                     for particle in self.particles:
-                        particle['pos'][0] += particle['direction'][0]
-                        particle['pos'][1] += particle['direction'][1]
+                        particle['pos'][0] += particle['velocity'][0]
+                        particle['pos'][1] += particle['velocity'][1]
                         particle['radius'] -= 0.2
                     self.delete_particles()
         
@@ -32,12 +32,12 @@ class ParticlePrinciple:
         for particle in self.particles:
             pygame.draw.circle(self.surface, particle['color'], particle['pos'], int(particle['radius']))
         
-    def add_particles(self, pos: tuple[float,float], color='white', radius: int=10, size: tuple[int,int]=(3,3)):
+    def add_particle(self, pos: tuple[float,float], color='white', radius: int=10, velocity_range: tuple[int,int]=(3,3)):
         pos_x = pos[0]
         pos_y = pos[1]
-        direction_x = random.randint(-size[0], size[0])
-        direction_y = random.randint(-size[1], size[1])
-        particle_circle = {'pos': [pos_x, pos_y], 'radius': radius, 'direction': [direction_x, direction_y], 'color': pygame.Color(color)}
+        velocity_x = random.randint(-velocity_range[0], velocity_range[0])
+        velocity_y = random.randint(-velocity_range[1], velocity_range[1])
+        particle_circle = {'pos': [pos_x, pos_y], 'radius': radius, 'velocity': [velocity_x, velocity_y], 'color': pygame.Color(color)}
         self.particles.append(particle_circle)
 
     def delete_particles(self):
@@ -45,11 +45,8 @@ class ParticlePrinciple:
         self.particles = particle_copy    
     
    
-particle1 = ParticlePrinciple(screen)
+particle1 = ParticleSystem(screen)
 
-# custom event
-PARTICLE_EVENT = pygame.USEREVENT + 1
-pygame.time.set_timer(PARTICLE_EVENT, 10) # timer that triggers custom event 
  
 running = True
 while running:
@@ -62,17 +59,14 @@ while running:
         if event.type == pygame.KEYDOWN:
             if event.key == pygame.K_ESCAPE:
                 running = False
-        # custom event
-        if event.type == PARTICLE_EVENT:
-            pass
-            # this is custom event that i used to trigger the particles using set_timer
+
         
     ### UPDATE ###
     if pygame.mouse.get_pressed()[0]:
         mouse_pos = pygame.mouse.get_pos()
-        particle1.add_particles(mouse_pos,'red', 8, (2,4))
-        particle1.add_particles(mouse_pos,'green', 11, (4,2))
-        particle1.add_particles(mouse_pos)
+        particle1.add_particle(mouse_pos,'red', 8, (2,4))
+        particle1.add_particle(mouse_pos,'green', 11, (4,2))
+        particle1.add_particle(mouse_pos)
     particle1.update(dt)
     ### DRAW ###
     screen.fill("#404040") # fill the screen with a color to wipe away anything from last frame
