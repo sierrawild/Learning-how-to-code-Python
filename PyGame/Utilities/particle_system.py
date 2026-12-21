@@ -52,12 +52,12 @@ NOTES
 import pygame, random
 
 class ParticleSystem:
-    def __init__(self, surface: pygame.Surface, color='white', radius: int=10, velocity_range: tuple[int,int]=(180,180), spawn_interval: float = 0.01, particle_shrink = 12):
+    def __init__(self, surface: pygame.Surface, color='white', radius: int=10, direction_range: tuple[int,int,int,int]=(180,180,180,180), spawn_interval: float = 0.01, particle_shrink = 12):
         self.particles = []
         self.surface = surface
         self.color = pygame.Color(color)
         self.radius = radius
-        self.velocity_range = velocity_range
+        self.direction_range = direction_range
         self.spawn_interval = spawn_interval
         self.timer = 0
         self.particle_shrink = particle_shrink
@@ -83,8 +83,8 @@ class ParticleSystem:
         while self.timer >= self.spawn_interval:
             pos_x = pos[0]
             pos_y = pos[1]
-            velocity_x = random.randint(-self.velocity_range[0], self.velocity_range[0])
-            velocity_y = random.randint(-self.velocity_range[1], self.velocity_range[1])
+            velocity_x = random.randint(-self.direction_range[0], self.direction_range[1])
+            velocity_y = random.randint(-self.direction_range[2], self.direction_range[3])
             particle_circle = {'pos': [pos_x, pos_y], 'radius': self.radius, 'velocity': [velocity_x, velocity_y]}
             self.particles.append(particle_circle)
             self.timer -= self.spawn_interval
