@@ -1,16 +1,55 @@
+"""
+USAGE
+-----
+
+1. Create a transparent surface matching the screen size:
+
+    particle_surf = pygame.Surface(screen.get_size(), pygame.SRCALPHA)
+
+2. Create a particle system:
+
+    particles = ParticleSystem(particle_surf, color='red')
+
+3. Emit particles when needed:
+
+    particles.emit(pos)
+
+4. Update particles every frame, using dt in seconds:
+
+    particles.update(dt)
+
+5. Clear the transparent surface, draw particles and blit:
+
+    particle_surf.fill((0, 0, 0, 0))
+    particles.draw()
+    screen.blit(particle_surf, (0, 0))
+
+PARAMETERS
+----------
+
+surface         : Surface with SRCALPHA enabled.
+color           : Particle colour. Default: 'white'.
+radius          : Initial radius in pixels. Default: 10.
+velocity_range  : Maximum X and Y velocity in pixels per second,
+                  in both directions. Default: (180, 180).
+spawn_interval  : Seconds between particle spawns. Default: 0.01.
+particle_shrink : Radius reduction per second. Default: 12.
+
+NOTES
+-----
+
+- Create separate instances for different particle effects.
+- Always call update(), even when not emitting particles.
+- Multiple systems can share the same transparent surface.
+- Clear the shared surface only once, before drawing all systems.
+- Transparency decreases automatically as particles shrink.
+- Keep spawn_interval and radius greater than zero.
+- Emission frequency is capped at very low frame rates.
+- Overlapping particles on the same surface do not alpha blend
+  with each other.
+"""
+
 import pygame, random
-from pathlib import Path
-
-
-# CONSTANTS
-WIDTH, HEIGHT = 1280, 720
-FPS = 60
-# pygame setup
-pygame.init()
-screen = pygame.display.set_mode((WIDTH, HEIGHT))
-pygame.display.set_caption('Name of the game')
-clock = pygame.time.Clock()
-dt = 0
 
 class ParticleSystem:
     def __init__(self, surface: pygame.Surface, color='white', radius: int=10, velocity_range: tuple[int,int]=(180,180), spawn_interval: float = 0.01, particle_shrink = 12):
@@ -31,13 +70,16 @@ class ParticleSystem:
             particle['pos'][0] += particle['velocity'][0] * dt
             particle['pos'][1] += particle['velocity'][1] * dt
             particle['radius'] -= self.particle_shrink * dt
+            
         self.delete_particles()
         
     def draw(self):
         for particle in self.particles:
+            alpha = int(255 * (particle['radius'] / self.radius))
+            self.color.a = alpha
             pygame.draw.circle(self.surface, self.color, particle['pos'], int(particle['radius']))
         
-    def add_particle(self, pos: tuple[float,float]):
+    def emit(self, pos: tuple[float,float]):
         while self.timer >= self.spawn_interval:
             pos_x = pos[0]
             pos_y = pos[1]
@@ -47,46 +89,6 @@ class ParticleSystem:
             self.particles.append(particle_circle)
             self.timer -= self.spawn_interval
 
-
-    
     def delete_particles(self):
         particle_copy = [particle for particle in self.particles if particle['radius'] > 0]
         self.particles = particle_copy    
-    
-   
-particle1 = ParticleSystem(screen)
-particle2 = ParticleSystem(screen, 'red', 8, (150,220))
-particle3 = ParticleSystem(screen,'green', 11, (200,160))
-
-particles = [particle1, particle2, particle3]
- 
-running = True
-while running:
-    dt = clock.tick(FPS) / 1000 # limits FPS to 60
-    # pygame.QUIT event means the user clicked X to close your window
-    for event in pygame.event.get():
-        if event.type == pygame.QUIT:
-            running = False
-        # Close the window by pressing ESCAPE
-        if event.type == pygame.KEYDOWN:
-            if event.key == pygame.K_ESCAPE:
-                running = False
-
-        
-    ### UPDATE ###
-    if pygame.mouse.get_pressed()[0]:
-        mouse_pos = pygame.mouse.get_pos()
-        particle1.add_particle(mouse_pos)
-        particle2.add_particle(mouse_pos)
-        particle3.add_particle(mouse_pos)
-        
-    for particle in particles:
-        particle.update(dt)
-    ### DRAW ###
-    screen.fill("#404040") # fill the screen with a color to wipe away anything from last frame
-    for particle in particles:
-        particle.draw()
-
-    pygame.display.flip()     # put your work on screen
-    
-pygame.quit()
