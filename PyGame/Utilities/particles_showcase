@@ -13,12 +13,12 @@ pygame.display.set_caption('Name of the game')
 clock = pygame.time.Clock()
 dt = 0
    
-particle1 = ParticleSystem(particle_surf)
-particle2 = ParticleSystem(particle_surf, 'red', 8, (150,220))
-particle3 = ParticleSystem(particle_surf,'green', 11, (200,160))
+particle_systems1 = [ParticleSystem(particle_surf), ParticleSystem(particle_surf, 'red', 8, (150,220)), ParticleSystem(particle_surf,'green', 11, (200,160)),]
+ice_system = [ParticleSystem(particle_surf, 'aqua', 10, (10,400), 0.01), ParticleSystem(particle_surf, 'aquamarine', 8, (10,250), 0.05), 
+              ParticleSystem(particle_surf, 'aquamarine1', 6, (50,250), 0.03)]
 
-particle_systems = [particle1, particle2, particle3]
- 
+particle_systems = [particle_systems1, ice_system]
+
 running = True
 while running:
     dt = clock.tick(FPS) / 1000 # limits FPS to 60
@@ -35,16 +35,25 @@ while running:
     ### UPDATE ###
     if pygame.mouse.get_pressed()[0]:
         mouse_pos = pygame.mouse.get_pos()
-        for particle in particle_systems:
+        for particle in particle_systems1:
             particle.emit(mouse_pos)
-        
-    for particle in particle_systems:
-        particle.update(dt)
+            
+    if pygame.mouse.get_pressed()[1]:
+        mouse_pos = pygame.mouse.get_pos()
+        for particle in ice_system:
+            particle.emit(mouse_pos)
+          
+    
+    for system in particle_systems:
+        for particle in system:
+            particle.update(dt)
     ### DRAW ###
     particle_surf.fill((0,0,0,0))
     screen.fill("#404040")
-    for particle in particle_systems:
-        particle.draw()
+    for system in particle_systems:
+        for particle in system:
+            particle.draw()
+            
     screen.blit(particle_surf,(0,0))
 
     pygame.display.flip()     # put your work on screen
