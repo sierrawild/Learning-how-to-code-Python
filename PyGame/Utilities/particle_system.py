@@ -28,12 +28,18 @@ PARAMETERS
 ----------
 
 surface         : Surface with SRCALPHA enabled.
+
 color           : Particle colour. Default: 'white'.
-radius          : Initial radius in pixels. Default: 10.
-velocity_range  : Maximum X and Y velocity in pixels per second,
-                  in both directions. Default: (180, 180).
+
+direction_range : Maximum velocity in pixels per second for each
+                  direction (left, right, up, down).
+                  Default: (180, 180, 180, 180).
+
+radius          : Initial particle radius in pixels. Default: 10.
+
+shrink_time     : Radius reduction in pixels per second. Default: 12.
+
 spawn_interval  : Seconds between particle spawns. Default: 0.01.
-particle_shrink : Radius reduction per second. Default: 12.
 
 NOTES
 -----
@@ -42,11 +48,17 @@ NOTES
 - Always call update(), even when not emitting particles.
 - Multiple systems can share the same transparent surface.
 - Clear the shared surface only once, before drawing all systems.
-- Transparency decreases automatically as particles shrink.
-- Keep spawn_interval and radius greater than zero.
-- Emission frequency is capped at very low frame rates.
+- Particles fade slowly at first and more rapidly towards the
+  end of their lifetime using a square-root opacity curve.
+- Particle lifetime equals radius divided by shrink_time.
+- Keep spawn_interval, radius and shrink_time greater than zero.
+- Use non-negative integers for direction_range.
+- Movement and shrinking are frame-rate independent.
+- Emission catch-up is limited at very low frame rates and
+  after periods of inactivity.
 - Overlapping particles on the same surface do not alpha blend
   with each other.
+- Keyword arguments are recommended when creating instances.
 """
 
 import pygame, random
