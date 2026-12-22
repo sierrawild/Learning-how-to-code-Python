@@ -2,6 +2,7 @@ import pygame
 
 # CONSTANTS
 WIDTH, HEIGHT = 1280, 720
+FPS = 60
 # pygame setup
 pygame.init()
 screen = pygame.display.set_mode((WIDTH, HEIGHT))
@@ -11,7 +12,7 @@ dt = 0
 
 running = True
 while running:
-    dt = clock.tick(60) / 1000 # limits FPS to 60
+    dt = clock.tick(FPS) / 1000 # limits FPS to 60
     # pygame.QUIT event means the user clicked X to close your window
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
