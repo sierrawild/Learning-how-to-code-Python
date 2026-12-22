@@ -13,11 +13,19 @@ pygame.display.set_caption('Name of the game')
 clock = pygame.time.Clock()
 dt = 0
    
-particle_systems1 = [ParticleSystem(particle_surf), ParticleSystem(particle_surf, 'red', 8, (150,150,220,220)), ParticleSystem(particle_surf,'green', 11, (200,200,160,160)),]
-ice_system = [ParticleSystem(particle_surf, 'aqua', 10, (10,10,0,400), 0.03), ParticleSystem(particle_surf, 'aquamarine', 8, (10,10,0,250), 0.08), 
-              ParticleSystem(particle_surf, 'aquamarine1', 6, (50,50,0,250), 0.008)]
-fire_system = [ParticleSystem(particle_surf, "#FF8B17", 10, (50,50,150,10), 0.08, 15), ParticleSystem(particle_surf, "#F3FF17", 10, (40,40,250,10), 0.03, 12),
-               ParticleSystem(particle_surf, "#FEEC78", 4, (10,10,300,10), 0.01, 4)]
+particle_systems1 = [ParticleSystem(particle_surf), ParticleSystem(particle_surf, color='red', radius=8,direction_range=(150, 150, 220, 220)),
+    ParticleSystem(particle_surf, color='green', radius=11,direction_range=(200, 200, 160, 160)),]
+
+ice_system = [ParticleSystem(particle_surf, color='aqua', radius=10,direction_range=(10, 10, 0, 400), spawn_interval=0.03), 
+              ParticleSystem(particle_surf, color='aquamarine', radius=8,direction_range=(10, 10, 0, 250), spawn_interval=0.08),
+              ParticleSystem(particle_surf, color='aquamarine1', radius=6,direction_range=(50, 50, 0, 250), spawn_interval=0.008),]
+
+fire_system = [ParticleSystem(particle_surf, color="#FF3232", radius=4,direction_range=(10, 10, 300, 10),spawn_interval=0.01, shrink_time=5),
+               ParticleSystem(particle_surf, color="#FF8B17", radius=10,direction_range=(50, 50, 150, 10),spawn_interval=0.08, shrink_time=15),
+               ParticleSystem(particle_surf, color="#F3FF17", radius=10,direction_range=(40, 40, 250, 10),spawn_interval=0.03, shrink_time=12),
+               ParticleSystem(particle_surf, color="#FEEC78", radius=4,direction_range=(10, 10, 300, 10),spawn_interval=0.01, shrink_time=4),]
+
+star_shoot = [ParticleSystem(particle_surf, color="#FF0000"),]
 
 particle_systems = [particle_systems1, ice_system, fire_system]
 
