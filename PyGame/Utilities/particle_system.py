@@ -52,7 +52,7 @@ NOTES
 import pygame, random
 
 class ParticleSystem:
-    def __init__(self, surface: pygame.Surface, color='white', radius: int=10, direction_range: tuple[int,int,int,int]=(180,180,180,180), spawn_interval: float = 0.01, particle_shrink = 12):
+    def __init__(self, surface: pygame.Surface, color='white', radius: int=10, direction_range: tuple[int,int,int,int]=(180,180,180,180), spawn_interval: float = 0.01, particle_shrink: int = 12):
         self.particles = []
         self.surface = surface
         self.color = pygame.Color(color)
@@ -75,7 +75,8 @@ class ParticleSystem:
         
     def draw(self):
         for particle in self.particles:
-            alpha = int(255 * (particle['radius'] / self.radius))
+            ratio = particle['radius'] / self.radius
+            alpha = int(255 * ratio ** 0.5)
             self.color.a = alpha
             pygame.draw.circle(self.surface, self.color, particle['pos'], int(particle['radius']))
         

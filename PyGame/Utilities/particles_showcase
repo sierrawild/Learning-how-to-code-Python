@@ -13,11 +13,13 @@ pygame.display.set_caption('Name of the game')
 clock = pygame.time.Clock()
 dt = 0
    
-particle_systems1 = [ParticleSystem(particle_surf), ParticleSystem(particle_surf, 'red', 8, (150,220)), ParticleSystem(particle_surf,'green', 11, (200,160)),]
-ice_system = [ParticleSystem(particle_surf, 'aqua', 10, (10,400), 0.01), ParticleSystem(particle_surf, 'aquamarine', 8, (10,250), 0.05), 
-              ParticleSystem(particle_surf, 'aquamarine1', 6, (50,250), 0.03)]
+particle_systems1 = [ParticleSystem(particle_surf), ParticleSystem(particle_surf, 'red', 8, (150,150,220,220)), ParticleSystem(particle_surf,'green', 11, (200,200,160,160)),]
+ice_system = [ParticleSystem(particle_surf, 'aqua', 10, (10,10,0,400), 0.03), ParticleSystem(particle_surf, 'aquamarine', 8, (10,10,0,250), 0.08), 
+              ParticleSystem(particle_surf, 'aquamarine1', 6, (50,50,0,250), 0.008)]
+fire_system = [ParticleSystem(particle_surf, "#FF8B17", 10, (50,50,150,10), 0.08, 15), ParticleSystem(particle_surf, "#F3FF17", 10, (40,40,250,10), 0.03, 12),
+               ParticleSystem(particle_surf, "#FEEC78", 4, (10,10,300,10), 0.01, 4)]
 
-particle_systems = [particle_systems1, ice_system]
+particle_systems = [particle_systems1, ice_system, fire_system]
 
 running = True
 while running:
@@ -41,6 +43,11 @@ while running:
     if pygame.mouse.get_pressed()[1]:
         mouse_pos = pygame.mouse.get_pos()
         for particle in ice_system:
+            particle.emit(mouse_pos)
+            
+    if pygame.mouse.get_pressed()[2]:
+        mouse_pos = pygame.mouse.get_pos()
+        for particle in fire_system:
             particle.emit(mouse_pos)
           
     
