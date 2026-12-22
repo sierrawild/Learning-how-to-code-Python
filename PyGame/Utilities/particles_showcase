@@ -20,14 +20,15 @@ ice_system = [ParticleSystem(particle_surf, color='aqua', radius=10,direction_ra
               ParticleSystem(particle_surf, color='aquamarine', radius=8,direction_range=(10, 10, 0, 250), spawn_interval=0.08),
               ParticleSystem(particle_surf, color='aquamarine1', radius=6,direction_range=(50, 50, 0, 250), spawn_interval=0.008),]
 
-fire_system = [ParticleSystem(particle_surf, color="#FF3232", radius=4,direction_range=(10, 10, 300, 10),spawn_interval=0.01, shrink_time=5),
-               ParticleSystem(particle_surf, color="#FF8B17", radius=10,direction_range=(50, 50, 150, 10),spawn_interval=0.08, shrink_time=15),
-               ParticleSystem(particle_surf, color="#F3FF17", radius=10,direction_range=(40, 40, 250, 10),spawn_interval=0.03, shrink_time=12),
-               ParticleSystem(particle_surf, color="#FEEC78", radius=4,direction_range=(10, 10, 300, 10),spawn_interval=0.01, shrink_time=4),]
+fire_system = [ParticleSystem(particle_surf, color="#FF3232", radius=4,direction_range=(10, 10, 300, 10),spawn_interval=0.01, shrink_rate=5),
+               ParticleSystem(particle_surf, color="#FF8B17", radius=10,direction_range=(50, 50, 150, 10),spawn_interval=0.08, shrink_rate=15),
+               ParticleSystem(particle_surf, color="#F3FF17", radius=10,direction_range=(40, 40, 250, 10),spawn_interval=0.03, shrink_rate=12),
+               ParticleSystem(particle_surf, color="#FEEC78", radius=4,direction_range=(10, 10, 300, 10),spawn_interval=0.01, shrink_rate=4),]
 
-star_shoot = [ParticleSystem(particle_surf, color="#FF0000"),]
+x = 3000
+star_shoot = [ParticleSystem(particle_surf,"#00F7FF", (x,x,x,x)),ParticleSystem(particle_surf,"#EEFF00", (x,x,x,x),8, 20, 0.02 )]
 
-particle_systems = [particle_systems1, ice_system, fire_system]
+particle_systems = [particle_systems1, ice_system, fire_system, star_shoot]
 
 running = True
 while running:
@@ -56,6 +57,11 @@ while running:
     if pygame.mouse.get_pressed()[2]:
         mouse_pos = pygame.mouse.get_pos()
         for particle in fire_system:
+            particle.emit(mouse_pos)
+            
+    if pygame.mouse.get_pressed(5)[3]:
+        mouse_pos = pygame.mouse.get_pos()
+        for particle in star_shoot:
             particle.emit(mouse_pos)
           
     
