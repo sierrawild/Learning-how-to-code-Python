@@ -61,6 +61,9 @@ for col in range(WIDTH//sq_size + 1):
                 else:
                     pygame.draw.rect(bg_surf, bg2,(col*sq_size, row*sq_size, sq_size*0.8, sq_size*0.8), 0, 20)
 
+# particles
+#TODO add particles
+
 
 
 async def main():
@@ -101,7 +104,13 @@ async def main():
                 random.choice(sound.pops).play()
                 pick_up_group.remove(fruit)
         
+        # win the game
+        if points >= 10:
+            sound.congrats.play()
+            points = 0
+            #TODO add particles
         
+        # add fruits if all are gone
         if len(pick_up_group) == 0:
                         pick_up_group = spawn_food(WIDTH, HEIGHT)
         ### DRAW ### -------------------------------------------------------------------------------
