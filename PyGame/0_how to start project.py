@@ -22,11 +22,11 @@ while running:
             if event.key == pygame.K_ESCAPE:
                 running = False
 
-    ### UPDATE ###
+    ### UPDATE ### -----------------------------------------------------------------------------
     
     
     
-    ### DRAW ###
+    ### DRAW ### -------------------------------------------------------------------------------
     screen.fill("#AEF1AA") # fill the screen with a color to wipe away anything from last frame
 
     pygame.draw.circle(screen, "red", (640, 360), 50)
