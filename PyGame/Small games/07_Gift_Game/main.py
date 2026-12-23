@@ -1,19 +1,20 @@
 import pygame, asyncio, random
 # my modules
-import path, sound
+import path, sound, fps_clock
 # my classes
 from Player import Player
 
 # CONSTANTS
 WIDTH, HEIGHT = 1280, 720
 FPS = 60
+
 # pygame setup
 pygame.init()
 window = pygame.display.set_mode((WIDTH, HEIGHT))
 pygame.display.set_caption('Name of the game')
 pygame.mouse.set_visible(False)
 clock = pygame.time.Clock()
-
+fps_display = fps_clock.FPSCounter(clock=clock, surface=window, color='red')
 #surfaces
 screen = pygame.Surface((WIDTH, HEIGHT))
 bg_surf = pygame.Surface((WIDTH, HEIGHT)). convert()
@@ -102,6 +103,7 @@ async def main():
         player_group.draw(screen)
         
         window.blit(screen)
+        fps_display.fps()
         pygame.display.flip()     # put your work on screen
         await asyncio.sleep(0)
         
