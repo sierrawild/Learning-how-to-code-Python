@@ -78,6 +78,14 @@ async def main():
             if event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_ESCAPE:
                     running = False
+            if event.type == pygame.MOUSEBUTTONDOWN:
+                if event.button == 1:
+                    player_sprite = random.choice(path.character_sprites)
+                    try:
+                        player.change_sprite(player_sprite)
+                    except pygame.error as e:
+                        print(f'File failed to load: {player_sprite}')
+                        print(f'Error: {e}')
 
         ### UPDATE ### -----------------------------------------------------------------------------
         player.update()          
