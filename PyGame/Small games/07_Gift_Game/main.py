@@ -114,7 +114,7 @@ async def main():
         if len(pick_up_group) == 0:
                         pick_up_group = spawn_food(WIDTH, HEIGHT)
         ### DRAW ### -------------------------------------------------------------------------------
-        screen.blit(bg_surf) # blit the background first  
+        # screen.blit(bg_surf) # blit the background first  
                 
         pick_up_group.draw(screen)
         player_group.draw(screen)
